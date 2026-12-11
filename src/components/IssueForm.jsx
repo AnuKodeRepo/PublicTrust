@@ -2,6 +2,28 @@ import React, { useState } from 'react';
 import Button from './Button';
 import '../styles/IssueBoard.css';
 
+const MAX_PHOTO_BYTES = 1.5 * 1024 * 1024;
+
+function readImageAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    if (!file.type.startsWith('image/')) {
+      reject(new Error('Please choose a valid image file (JPG, PNG, or WebP).'));
+      return;
+    }
+
+    if (file.size > MAX_PHOTO_BYTES) {
+      reject(new Error('Selected photo exceeds 1.5 MB. Please choose a smaller image.'));
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () =>
+      reject(new Error('Failed to read the photo file. Please try another image.'));
+    reader.readAsDataURL(file);
+  });
+}
+
 export default function IssueForm({ onAdd }) {
   const [reporterName, setReporterName] = useState('');
   const [reporterEmail, setReporterEmail] = useState('');
@@ -12,45 +34,59 @@ export default function IssueForm({ onAdd }) {
   const [photo, setPhoto] = useState('');
   const [error, setError] = useState('');
 
-  function handlePhoto(e) {
+  async function handlePhoto(e) {
     const file = e.target.files?.[0];
-    if (file) {
-      setPhoto(URL.createObjectURL(file));
+    if (!file) return;
+
+    try {
+      const dataUrl = await readImageAsDataUrl(file);
+      setPhoto(dataUrl);
+      setError('');
+    } catch (err) {
+      setPhoto('');
+      e.target.value = '';
+      setError(err.message);
     }
   }
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    if (!reporterName.trim() || !reporterEmail.trim()) {
-      setError('Please enter your name and email address.');
-      return;
+    try {
+      if (!reporterName.trim() || !reporterEmail.trim()) {
+        throw new Error('Please enter both your name and email address.');
+      }
+
+      if (!/\S+@\S+\.\S+/.test(reporterEmail.trim())) {
+        throw new Error('Please enter a valid email address.');
+      }
+
+      if (!title.trim() || !location.trim()) {
+        throw new Error('Please enter a problem title and location.');
+      }
+
+      onAdd({
+        id: Date.now(),
+        title: title.trim(),
+        category,
+        location: location.trim(),
+        notes: notes.trim() || 'Submitted for inspection.',
+        photo,
+        reporterName: reporterName.trim(),
+        reporterEmail: reporterEmail.trim(),
+        resolved: false,
+      });
+
+      setReporterName('');
+      setReporterEmail('');
+      setTitle('');
+      setLocation('');
+      setNotes('');
+      setPhoto('');
+      setError('');
+    } catch (err) {
+      setError(err.message);
     }
-
-    if (!title.trim() || !location.trim()) {
-      setError('Please enter a problem title and location.');
-      return;
-    }
-
-    onAdd({
-      id: Date.now(),
-      title: title.trim(),
-      category,
-      location: location.trim(),
-      notes: notes.trim() || 'Submitted for inspection.',
-      photo,
-      reporterName: reporterName.trim(),
-      reporterEmail: reporterEmail.trim(),
-      resolved: false,
-    });
-
-    setReporterName('');
-    setReporterEmail('');
-    setTitle('');
-    setLocation('');
-    setNotes('');
-    setPhoto(null);
-    setError('');
   }
 
   return (
@@ -103,7 +139,7 @@ export default function IssueForm({ onAdd }) {
           <option value="Pothole">Pothole</option>
           <option value="Broken Streetlight">Broken Streetlight</option>
           <option value="Flooded Street">Flooded Street</option>
-          <option value="Other Road Problem">Other Road Problem</option>
+          <option value="Other Road Issue">Other Road Issue</option>
         </select>
       </div>
 
