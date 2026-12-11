@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import Button from './Button';
+import '../styles/IssueBoard.css'; 
+
 export default function IssueForm({ onAdd }) {
   
  return (
