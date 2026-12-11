@@ -8,7 +8,7 @@ export default function IssueList({ items }) {
 
   const visibleItems = items.filter((item) => {
     if (filter === 'Open') return !item.resolved;
-    //if (filter === 'Resolved') return item.resolved;
+    if (filter === 'Resolved') return item.resolved;
     return true;
   });
 
@@ -23,7 +23,7 @@ export default function IssueList({ items }) {
         </div>
 
         <div className="filter-bar">
-          {['All', 'Open'].map((tab) => (
+          {['All', 'Open', 'Resolved'].map((tab) => (
             <Button
               key={tab}
               type="button"

@@ -26,7 +26,20 @@ export default function HomePage({ reports }) {
           </div>
         </div>
 
-        
+        <div className="stats-grid">
+          <div className="stat-box">
+            <strong>{total}</strong>
+            <span>Total Reports</span>
+          </div>
+          <div className="stat-box">
+            <strong>{open}</strong>
+            <span>Open</span>
+          </div>
+          <div className="stat-box">
+            <strong>{resolved}</strong>
+            <span>Resolved</span>
+          </div>
+        </div>
       </section>
 
       <div className="cards-grid">
