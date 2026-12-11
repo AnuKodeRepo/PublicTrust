@@ -62,6 +62,13 @@ export default function IssueForm({ onAdd }) {
           
         />
       </div>
+
+       <div className="field">
+        <label htmlFor="issue-photo">Photo</label>
+        <input id="issue-photo" type="file" accept="image/*" />
+      </div>
+
+     
     
         <button type="submit">Submit</button>
 
