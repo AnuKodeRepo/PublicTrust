@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState } from 'react';
+import ReportPage from './pages/ReportPage';
 import './App.css'
 
 function App() {
@@ -7,7 +8,8 @@ function App() {
   return (
     <>
      
-          <h1>Hello, LaunchCode</h1>
+     <h1>Hello, LaunchCode</h1>
+     <ReportPage />
          
     </>
   )
