@@ -9,7 +9,7 @@ const NAV_ITEMS = [
 ];
 
 export default function Navbar({ variant = 'header', ariaLabel = 'Main Navigation' }) {
-  const navClass = (variant === 'footer' ? 'navbar navbar--footer' : 'navbar');
+  const navClass = variant === 'footer' ? 'navbar navbar--footer' : 'navbar';
 
   return (
     <nav className={navClass} aria-label={ariaLabel}>
