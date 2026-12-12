@@ -16,11 +16,11 @@ export default function Footer() {
         <div className="footer-contact">
           <span>
             <strong>311 Civic Helpline:</strong>{' '}
-            <a href="tel:+18005550199">+1 (800) 555-0199</a> (Toll-Free US)
+            <a style={{ cursor: 'pointer' }}>+1 (800) 555-0199</a> (Toll-Free US)
           </span>
           <span>
             <strong>Email:</strong>{' '}
-            <a href="mailto:support@publictrust.org">support@publictrust.org</a>
+            <a style={{ cursor: 'pointer' }}>support@publictrust.org</a>
           </span>
           <span>
             <strong>Office:</strong> 400 Civic Center Plaza, Suite 210, Washington, DC 20001
