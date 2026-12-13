@@ -2,13 +2,17 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../components/Button';
 
+// Landing page that welcomes users, shows live report counts, and highlights key features
 export default function HomePage({ reports }) {
+
+  // Calculate total, resolved, and open report numbers from the reports list
   const total = reports.length;
   const resolved = reports.filter((r) => r.resolved).length;
   const open = total - resolved;
 
   return (
     <div>
+      {/* Top banner with main headline, action buttons, and live report statistics */}
       <section className="hero">
         <div>
           <h1>Report Road Issues Fast</h1>
@@ -16,6 +20,8 @@ export default function HomePage({ reports }) {
             PublicTrust helps citizens report potholes, broken streetlights, and flooded
             streets with a photo and location pin so local offices fix them faster.
           </p>
+
+          {/* Navigation buttons to report a problem or read about the app */}
           <div className="btn-group">
             <Link to="/report">
               <Button variant="primary">Report a Problem</Button>
@@ -26,6 +32,7 @@ export default function HomePage({ reports }) {
           </div>
         </div>
 
+        {/* Summary boxes displaying the total, open, and resolved report counts */}
         <div className="stats-grid">
           <div className="stat-box">
             <strong>{total}</strong>
@@ -42,6 +49,7 @@ export default function HomePage({ reports }) {
         </div>
       </section>
 
+     {/* Three feature cards explaining how residents can use PublicTrust */}
       <div className="cards-grid">
         <div className="card">
           <h3>Easy Reporting</h3>

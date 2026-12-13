@@ -1,4 +1,6 @@
+// Default sample road reports shown when the app loads for the first time
 export const initialReports = [
+  // Sample 1: Open pothole report
   {
     id: 1,
     title: 'Deep pothole near bus stop',
@@ -10,6 +12,7 @@ export const initialReports = [
     reporterEmail: 'emily.carter@example.com',
     resolved: false,
   },
+  // Sample 2: Resolved broken streetlight report
   {
     id: 2,
     title: 'Streetlight out on park path',
@@ -21,6 +24,7 @@ export const initialReports = [
     reporterEmail: 'marcus.johnson@example.com',
     resolved: true,
   },
+  // Sample 3: Open flooded street report
   {
     id: 3,
     title: 'Stormwater pooling at intersection',
