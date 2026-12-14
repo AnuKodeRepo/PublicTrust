@@ -53,7 +53,7 @@ export default function HomePage({ reports }) {
       <div className="cards-grid">
         <div className="card">
           <h3>Easy Reporting</h3>
-          <p>Submit problems with your name, email address, photo, and location pin.</p>
+          <p>Submit problems with your name, email address, photo, and street location.</p>
         </div>
         <div className="card">
           <h3>Location & Photo Support</h3>
