@@ -2,10 +2,13 @@ import React from 'react';
 import Navbar from './Navbar';
 import '../styles/Footer.css';
 
+// Bottom site footer with app info, contact details, navigation links, and copyright
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-inner">
+        
+        {/* Left column: site name and short mission statement */}
         <div className="footer-brand">
           <span className="footer-title">PublicTrust Civic Infrastructure Portal</span>
           <p className="footer-desc">
@@ -13,6 +16,7 @@ export default function Footer() {
           </p>
         </div>
 
+        {/* Middle column: helpline phone number, support email, and office address */}
         <div className="footer-contact">
           <span>
             <strong>311 Civic Helpline:</strong>{' '}
@@ -27,6 +31,7 @@ export default function Footer() {
           </span>
         </div>
 
+        {/* Right column: footer navigation links and copyright notice */}
         <div className="footer-right">
           <Navbar variant="footer" ariaLabel="Footer Navigation" />
           <span className="footer-copy">

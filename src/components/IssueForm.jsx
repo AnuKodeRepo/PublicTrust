@@ -2,11 +2,14 @@ import React, { useState } from 'react';
 import Button from './Button';
 import '../styles/IssueBoard.css';
 
+// Maximum allowed upload size for hazard photos (1.5 MB)
 const MAX_PHOTO_BYTES = 1.5 * 1024 * 1024;
+const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
+// Validates image type/size and converts the selected file into a Base64 data URL
 function readImageAsDataUrl(file) {
   return new Promise((resolve, reject) => {
-    if (!file.type.startsWith('image/')) {
+    if (!ALLOWED_TYPES.includes(file.type)) {
       reject(new Error('Please choose a valid image file (JPG, PNG, or WebP).'));
       return;
     }
@@ -24,7 +27,9 @@ function readImageAsDataUrl(file) {
   });
 }
 
+// Single-use form component for submitting neighborhood road hazard reports
 export default function IssueForm({ onAdd }) {
+  // Controlled input and validation states managed with React useState hooks
   const [reporterName, setReporterName] = useState('');
   const [reporterEmail, setReporterEmail] = useState('');
   const [title, setTitle] = useState('');
@@ -34,6 +39,7 @@ export default function IssueForm({ onAdd }) {
   const [photo, setPhoto] = useState('');
   const [error, setError] = useState('');
 
+  // Updates photo preview state when the user selects an image file
   async function handlePhoto(e) {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -49,22 +55,25 @@ export default function IssueForm({ onAdd }) {
     }
   }
 
+  // Validates form fields, sends the new report to parent state via onAdd, and resets inputs
   function handleSubmit(e) {
     e.preventDefault();
 
     try {
+      // Check required contact fields
       if (!reporterName.trim() || !reporterEmail.trim()) {
         throw new Error('Please enter both your name and email address.');
       }
 
+      // Check basic email format
       if (!/\S+@\S+\.\S+/.test(reporterEmail.trim())) {
         throw new Error('Please enter a valid email address.');
       }
-
+      // Check required issue title and manual location
       if (!title.trim() || !location.trim()) {
         throw new Error('Please enter a problem title and location.');
       }
-
+      // Pass validated report object up to parent state
       onAdd({
         id: Date.now(),
         title: title.trim(),
@@ -77,6 +86,7 @@ export default function IssueForm({ onAdd }) {
         resolved: false,
       });
 
+      // Reset all form fields after successful submission
       setReporterName('');
       setReporterEmail('');
       setTitle('');
@@ -95,7 +105,8 @@ export default function IssueForm({ onAdd }) {
       <p className="panel-note">
         Provide your name and email address along with the problem details.
       </p>
-
+      
+      {/* Reporter contact fields */}
       <div className="field">
         <label htmlFor="reporter-name">Your Name *</label>
         <input
@@ -117,7 +128,7 @@ export default function IssueForm({ onAdd }) {
           onChange={(e) => setReporterEmail(e.target.value)}
         />
       </div>
-
+     {/* Hazard title, category, and manual location inputs */}
       <div className="field">
         <label htmlFor="issue-title">Problem Title *</label>
         <input
@@ -153,10 +164,10 @@ export default function IssueForm({ onAdd }) {
           onChange={(e) => setLocation(e.target.value)}
         />
       </div>
-
+      {/* Optional photo upload and conditional image preview */}
       <div className="field">
         <label htmlFor="issue-photo">Photo</label>
-        <input id="issue-photo" type="file" accept="image/*" onChange={handlePhoto} />
+        <input id="issue-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={handlePhoto} />
       </div>
 
       {photo && <img src={photo} alt="Preview" className="preview-img" />}
@@ -171,7 +182,7 @@ export default function IssueForm({ onAdd }) {
           onChange={(e) => setNotes(e.target.value)}
         />
       </div>
-
+      {/* Conditional validation error message */}
       {error && <p className="error">{error}</p>}
 
       <Button type="submit" variant="primary">
