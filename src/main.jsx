@@ -9,7 +9,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
 
     {/* Enables page navigation and URL routing across the app */}
-    <BrowserRouter>
+    <BrowserRouter basename="/PublicTrust">
       <App />
     </BrowserRouter>
   </React.StrictMode>
