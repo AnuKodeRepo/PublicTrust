@@ -17,8 +17,7 @@ export default function HomePage({ reports }) {
         <div>
           <h1>Report Road Issues Fast</h1>
           <p>
-            PublicTrust helps citizens report potholes, broken streetlights, and flooded
-            streets with a photo and location pin so local offices fix them faster.
+            PublicTrust makes it easy for neighbors to snap a photo with an exact location and report everyday problems like potholes, broken streetlights, or flooded streets so local teams can fix them faster.
           </p>
 
           {/* Navigation buttons to report a problem or read about the app */}
@@ -53,7 +52,7 @@ export default function HomePage({ reports }) {
       <div className="cards-grid">
         <div className="card">
           <h3>Easy Reporting</h3>
-          <p>Submit problems with your name, email address, photo, and street location.</p>
+          <p>Submit neighborhood issues with your name, email address, a photo, and the exact street location.</p>
         </div>
         <div className="card">
           <h3>Location & Photo Support</h3>
@@ -61,7 +60,7 @@ export default function HomePage({ reports }) {
         </div>
         <div className="card">
           <h3>Status Tracking</h3>
-          <p>Filter reports by All, Open, or Resolved across the neighborhood.</p>
+          <p>Easily sort through local issues by All, Open, or Resolved to check progress around your neighborhood.</p>
         </div>
       </div>
     </div>
